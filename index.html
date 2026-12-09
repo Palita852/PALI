@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | ปาลิตา บุดดา (เบลล์) - ปฏิบัติการฉุกเฉินการแพทย์</title>
+    
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- โหลดฟอนต์ภาษาไทยสไตล์น่ารักและอ่านง่าย (Mali สำหรับหัวข้อ, Prompt สำหรับเนื้อหา) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- โหลด Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ตั้งค่าสีและฟอนต์เพิ่มเติมใน Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        cute: ['Mali', 'Prompt', 'cursive'],
+                    },
+                    colors: {
+                        leaf: {
+                            50: '#f2fbf5',
+                            100: '#e1f6e8',
+                            200: '#c3ecd2',
+                            300: '#94dcb0',
+                            400: '#5ec387',
+                            500: '#38a767',
+                            600: '#288751',
+                            700: '#236b43',
+                        },
+                        blossom: {
+                            50: '#fff5f7',
+                            100: '#ffe4ea',
+                            200: '#fecdd8',
+                            300: '#fda4b8',
+                            400: '#fb7192',
+                            500: '#f43f6c',
+                        },
+                        skysoft: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                        },
+                        cream: '#fffdf7'
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'heartbeat': 'heartbeat 1.8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '15%': { transform: 'scale(1.15)' },
+                            '30%': { transform: 'scale(1)' },
+                            '45%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ลวดลายพื้นหลังจุดและใบไม้จางๆ สไตล์ธรรมชาติ */
+        body {
+            background-color: #fffdf7;
+            background-image: 
+                radial-gradient(#c3ecd2 1.2px, transparent 1.2px),
+                radial-gradient(#fecdd8 1.2px, #fffdf7 1.2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* การ์ดกระจกใสละมุนตา */
+        .nature-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 2px solid #e1f6e8;
+            box-shadow: 0 10px 25px -5px rgba(56, 167, 103, 0.08), 0 8px 10px -6px rgba(244, 63, 108, 0.04);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nature-card:hover {
+            transform: translateY(-4px);
+            border-color: #94dcb0;
+            box-shadow: 0 18px 30px -8px rgba(56, 167, 103, 0.15);
+        }
+
+        /* เส้นชีพจรหัวใจเคลื่อนไหว */
+        .ecg-line {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: dash 3s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased selection:bg-leaf-200 selection:text-leaf-700 overflow-x-hidden">
+
+    <!-- แถบนำทางด้านบน (Navbar) -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b-2 border-leaf-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- โลโก้ชื่อน่ารักๆ -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-leaf-400 to-emerald-300 flex items-center justify-center text-white shadow-md group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-heart-pulse text-lg animate-heartbeat"></i>
+                    </div>
+                    <div>
+                        <span class="font-cute font-bold text-lg sm:text-xl text-leaf-700 block leading-none">Bell Palita</span>
+                        <span class="text-xs text-blossom-500 font-medium">Paramedic Student 🌱</span>
+                    </div>
+                </a>
+
+                <!-- เมนูสำหรับหน้าจอใหญ่ -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#home" class="px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-leaf-700 hover:bg-leaf-50 transition">หน้าแรก</a>
+                    <a href="#inspiration" class="px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-leaf-700 hover:bg-leaf-50 transition">แรงบันดาลใจ</a>
+                    <a href="#about" class="px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-leaf-700 hover:bg-leaf-50 transition">ประวัติส่วนตัว</a>
+                    <a href="#education" class="px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-leaf-700 hover:bg-leaf-50 transition">การศึกษา</a>
+                    <a href="#activities" class="px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-leaf-700 hover:bg-leaf-50 transition">กิจกรรม</a>
+                    <a href="#certificates" class="px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-leaf-700 hover:bg-leaf-50 transition">เกียรติบัตร</a>
+                    <a href="#contact" class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-leaf-500 to-emerald-400 hover:from-leaf-600 hover:to-emerald-500 shadow-md shadow-leaf-200 transition transform hover:scale-105">
+                        ติดต่อเบลล์ 🌼
+                    </a>
+                </nav>
+
+                <!-- ปุ่มเมนูสำหรับมือถือ -->
+                <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-3 rounded-2xl bg-leaf-50 text-leaf-700 hover:bg-leaf-100 transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- เมนูดรอปดาวน์สำหรับมือถือ -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-b-2 border-leaf-100 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-leaf-50 hover:text-leaf-700">🌿 หน้าแรก</a>
+            <a href="#inspiration" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-leaf-50 hover:text-leaf-700">💖 แรงบันดาลใจ</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-leaf-50 hover:text-leaf-700">🌷 ประวัติส่วนตัว</a>
+            <a href="#education" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-leaf-50 hover:text-leaf-700">🎓 ประวัติการศึกษา</a>
+            <a href="#activities" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-leaf-50 hover:text-leaf-700">🏃‍♀️ กิจกรรมเด่น</a>
+            <a href="#certificates" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-leaf-50 hover:text-leaf-700">🏆 เกียรติบัตร</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-center text-white bg-leaf-500 hover:bg-leaf-600 mt-2">💌 ช่องทางการติดต่อ</a>
+        </div>
+    </header>
+
+    <!-- ส่วนต้อนรับหลัก (Hero Section) -->
+    <section id="home" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <!-- ของตกแต่งธรรมชาติลอยตัว (SVG) -->
+        <div class="hidden sm:block absolute top-12 left-8 text-leaf-300 opacity-70 animate-float-slow pointer-events-none">
+            <svg width="72" height="72" viewBox="0 0 64 64" fill="currentColor">
+                <path d="M52 12C32 12 14 26 12 50C36 48 52 32 52 12Z"/>
+                <path d="M12 50C24 38 38 26 52 12" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="hidden sm:block absolute bottom-16 right-10 text-blossom-200 opacity-80 animate-float pointer-events-none">
+            <svg width="68" height="68" viewBox="0 0 64 64" fill="currentColor">
+                <circle cx="32" cy="18" r="10"/><circle cx="46" cy="28" r="10"/><circle cx="40" cy="44" r="10"/><circle cx="24" cy="44" r="10"/><circle cx="18" cy="28" r="10"/>
+                <circle cx="32" cy="32" r="8" fill="#fde047"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- ข้อความแนะนำตัวด้านซ้าย -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-leaf-100/90 border border-leaf-200 text-leaf-700 text-xs sm:text-sm font-semibold shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-leaf-500 animate-ping"></span>
+                        <span>นักศึกษาสาขาปฏิบัติการฉุกเฉินการแพทย์ (Paramedic)</span>
+                    </div>
+
+                    <h1 class="font-cute text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-800 leading-tight">
+                        สวัสดีค่ะ! หนูชื่อ <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-leaf-600 via-emerald-500 to-blossom-500">
+                            ปาลิตา บุดดา (เบลล์)
+                        </span> 🌸
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        นักศึกษาสาขาปฏิบัติการฉุกเฉินการแพทย์ ผู้มีหัวใจรักในการช่วยเหลือเพื่อนมนุษย์และสัตว์ 
+                        พร้อมทุ่มเทแรงกายแรงใจด้วยรอยยิ้มและความสดใส เพื่อส่งต่อโอกาสในการมีชีวิตที่ดีขึ้นให้กับทุกคน 🚑🌿
+                    </p>
+
+                    <!-- ป้ายแท็กจุดเด่น -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1">
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-white border border-blossom-200 text-blossom-500 text-xs sm:text-sm font-medium shadow-sm">
+                            🚑 Emergency Medical Care
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-white border border-leaf-200 text-leaf-700 text-xs sm:text-sm font-medium shadow-sm">
+                            🌱 จิตอาสา & เสียสละ
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-white border border-skysoft-200 text-sky-600 text-xs sm:text-sm font-medium shadow-sm">
+                            🏐 นักกีฬา & ผู้นำกิจกรรม
+                        </span>
+                    </div>
+
+                    <!-- ปุ่มเรียกดูข้อมูล -->
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-3">
+                        <a href="#about" class="px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-leaf-500 to-emerald-400 hover:from-leaf-600 hover:to-emerald-500 shadow-lg shadow-leaf-200/80 transition transform hover:-translate-y-0.5 text-center">
+                            ทำความรู้จักเบลล์มากขึ้น 🌷
+                        </a>
+                        <a href="#certificates" class="px-7 py-3.5 rounded-full font-semibold text-leaf-700 bg-white border-2 border-leaf-200 hover:bg-leaf-50 transition text-center">
+                            ชมผลงานและเกียรติบัตร 🏆
+                        </a>
+                    </div>
+                </div>
+
+                <!-- กรอบโปรไฟล์น่ารักๆ ด้านขวา -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 sm:w-80 md:w-96">
+                        <!-- วงกลมแสงพื้นหลัง -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-leaf-200 via-amber-100 to-blossom-200 rounded-[3rem] rotate-6 opacity-80 blur-sm"></div>
+                        
+                        <!-- การ์ดรูปโปรไฟล์ -->
+                        <div class="relative bg-white p-4 sm:p-5 rounded-[2.5rem] border-4 border-white shadow-xl">
+                            <div class="relative aspect-[4/4.3] rounded-[2rem] overflow-hidden bg-gradient-to-b from-skysoft-100 via-leaf-50 to-blossom-50 flex flex-col items-center justify-center border-2 border-leaf-100">
+                                <!-- ภาพประกอบคาแรคเตอร์นักศึกษาปฏิบัติการฉุกเฉินการแพทย์สไตล์น่ารัก (SVG) -->
+                                <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-md" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- ฉากหลังธรรมชาติในกรอบ -->
+                                    <circle cx="120" cy="120" r="95" fill="#E1F6E8"/>
+                                    <path d="M35 165C65 145 105 150 135 168C165 186 190 160 205 155V200H35V165Z" fill="#94DCB0"/>
+                                    <!-- ก้อนเมฆน่ารัก -->
+                                    <path d="M55 72C55 65.3726 60.3726 60 67 60C71.5 60 75.4 62.5 77.5 66.2C79 65.4 80.7 65 82.5 65C88.3 65 93 69.7 93 75.5C93 81.3 88.3 86 82.5 86H57C50.9 86 46 81.1 46 75C46 69.5 50.1 65 55.4 64.2" fill="white"/>
+                                    <!-- ผมด้านหลัง -->
+                                    <path d="M76 105C76 75 95 58 120 58C145 58 164 75 164 105L172 175H68L76 105Z" fill="#334155"/>
+                                    <!-- ชุดปฏิบัติการฉุกเฉินการแพทย์ (โทนเขียวมิ้นต์สดใส) -->
+                                    <path d="M74 185C74 162 92 148 120 148C148 148 166 162 166 185V205H74V185Z" fill="#38A767"/>
+                                    <path d="M105 148L120 172L135 148" fill="#FFFFFF"/>
+                                    <!-- ตราเครื่องหมายพยาบาล/ฉุกเฉินเล็กๆ บนอก -->
+                                    <rect x="136" y="168" width="14" height="4" rx="2" fill="#FDA4B8"/>
+                                    <rect x="141" y="163" width="4" height="14" rx="2" fill="#FDA4B8"/>
+                                    <!-- คอและใบหน้า -->
+                                    <rect x="111" y="132" width="18" height="20" rx="8" fill="#FDE2D2"/>
+                                    <circle cx="120" cy="108" r="34" fill="#FDE2D2"/>
+                                    <!-- ผมหน้าม้า -->
+                                    <path d="M86 104C86 78 102 64 120 64C138 64 154 78 154 104C144 92 132 88 120 94C108 88 96 92 86 104Z" fill="#334155"/>
+                                    <!-- ตา แก้มอมชมพู และรอยยิ้ม -->
+                                    <circle cx="107" cy="110" r="3.5" fill="#1E293B"/>
+                                    <circle cx="133" cy="110" r="3.5" fill="#1E293B"/>
+                                    <circle cx="108" cy="109" r="1.2" fill="white"/>
+                                    <circle cx="134" cy="109" r="1.2" fill="white"/>
+                                    <ellipse cx="99" cy="117" rx="5.5" ry="3.2" fill="#FDA4B8" opacity="0.7"/>
+                                    <ellipse cx="141" cy="117" rx="5.5" ry="3.2" fill="#FDA4B8" opacity="0.7"/>
+                                    <path d="M113 121C116 125 124 125 127 121" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- กิ๊บติดผมรูปดอกไม้ -->
+                                    <circle cx="144" cy="86" r="6" fill="#FB7192"/>
+                                    <circle cx="144" cy="86" r="2.5" fill="#FEF08A"/>
+                                </svg>
+
+                                <!-- แถบสถานะด้านล่างรูป -->
+                                <div class="mt-1 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur text-xs font-semibold text-leaf-700 shadow-sm border border-leaf-100">
+                                    ✨ น้องเบลล์ • อายุ 18 ปี • ขอนแก่น
+                                </div>
+                            </div>
+
+                            <!-- ป้ายลอยมุมซ้ายบน (รถพยาบาลน่ารัก) -->
+                            <div class="absolute -top-4 -left-4 bg-white px-3.5 py-2 rounded-2xl shadow-md border-2 border-blossom-100 flex items-center gap-2 animate-float">
+                                <span class="text-xl">🚑</span>
+                                <div class="text-left">
+                                    <p class="text-[10px] text-slate-400 font-medium leading-none">สาขาวิชา</p>
+                                    <p class="text-xs font-bold text-blossom-500">ปฏิบัติการฉุกเฉินฯ</p>
+                                </div>
+                            </div>
+
+                            <!-- ป้ายลอยมุมขวาล่าง (หัวใจ) -->
+                            <div class="absolute -bottom-4 -right-3 bg-white px-3.5 py-2 rounded-2xl shadow-md border-2 border-leaf-100 flex items-center gap-2 animate-float-slow">
+                                <span class="text-xl">🌿</span>
+                                <div class="text-left">
+                                    <p class="text-[10px] text-slate-400 font-medium leading-none">คติประจำใจ</p>
+                                    <p class="text-xs font-bold text-leaf-600">พร้อมช่วยเหลือด้วยใจ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนแรงบันดาลใจ (Inspiration Section) -->
+    <section id="inspiration" class="py-14 sm:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="nature-card rounded-[2.5rem] p-7 sm:p-12 relative overflow-hidden">
+                <!-- ลายเส้นชีพจรตกแต่ง -->
+                <div class="flex justify-center mb-4">
+                    <svg class="w-40 h-10 text-blossom-400" viewBox="0 0 180 40" fill="none">
+                        <path class="ecg-line" d="M5 22 H45 L55 8 L68 34 L80 4 L92 36 L102 22 H175" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div class="text-center space-y-2 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blossom-500 bg-blossom-50 px-3 py-1 rounded-full">My Inspiration</span>
+                    <h2 class="font-cute text-2xl sm:text-4xl font-bold text-slate-800">แรงบันดาลใจในการช่วยเหลือผู้คน 💖</h2>
+                </div>
+
+                <blockquote class="relative text-center space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        “งานด้านการแพทย์และการช่วยเหลือฉุกเฉินเป็นเส้นทางที่หนูใฝ่ฝัน การเป็นผู้ช่วยเหลือที่ดีนั้นต้องอาศัยความเสียสละ 
+                        ซึ่งหนูพร้อมที่จะเสียสละ เพราะหนูรักในการช่วยเหลือและชอบช่วยเหลือผู้อื่นมากๆ ไม่ว่าจะเป็นคนหรือสัตว์”
+                    </p>
+                    <p>
+                        “แม้หลายคนจะบอกว่าสายงานด้านสุขภาพและเหตุฉุกเฉินอาจมีเวลาพักผ่อนน้อยและต้องอยู่กับผู้เจ็บป่วยอยู่เสมอ 
+                        แต่หนูไม่เคยมองว่าเป็นอุปสรรค อาจจะจริงที่มันเหนื่อย แต่หนูเชื่อว่าเป็น <span class="font-semibold text-leaf-600 underline decoration-leaf-300 decoration-wavy">ความเหนื่อยที่คุ้มค่า</span> 
+                        หากการสละเวลาของเราสามารถช่วยให้ใครอีกหลายคนปลอดภัยและดำเนินชีวิตต่อไปได้ดีขึ้น...”
+                    </p>
+                    <div class="pt-4">
+                        <span class="inline-block font-cute text-xl sm:text-2xl font-bold text-blossom-500 bg-blossom-50/90 border border-blossom-200 px-6 py-2.5 rounded-full shadow-sm">
+                            “มันก็คุ้มค่าที่จะทำ” ✨
+                        </span>
+                    </div>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนประวัติส่วนตัวและความสามารถ (Profile & Skills) -->
+    <section id="about" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-leaf-600 bg-leaf-100 px-3.5 py-1 rounded-full">About Me</span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-slate-800 mt-2">ประวัติส่วนตัว & ความสามารถ 🌷</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">ข้อมูลพื้นฐาน ตัวตน และทักษะที่เบลล์ภาคภูมิใจ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- การ์ดข้อมูลส่วนตัว -->
+                <div class="lg:col-span-7 nature-card rounded-[2rem] p-6 sm:p-8">
+                    <div class="flex items-center justify-between border-b border-leaf-100 pb-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-leaf-100 text-leaf-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-id-card-clip"></i>
+                            </div>
+                            <h3 class="font-cute text-xl sm:text-2xl font-bold text-slate-800">ข้อมูลส่วนตัว (Profile)</h3>
+                        </div>
+                        <button onclick="toggleFamilyModal(true)" class="text-xs sm:text-sm font-medium text-leaf-700 bg-leaf-50 hover:bg-leaf-100 border border-leaf-200 px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-people-roof"></i> ข้อมูลครอบครัว
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-2xl bg-leaf-50/60 border border-leaf-100">
+                            <span class="text-xs text-slate-400 block">ชื่อ - นามสกุล</span>
+                            <span class="font-semibold text-slate-800">นางสาวปาลิตา บุดดา</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-blossom-50/60 border border-blossom-100">
+                            <span class="text-xs text-slate-400 block">ชื่อเล่น</span>
+                            <span class="font-semibold text-blossom-500">เบลล์ (Bell) 🌸</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-skysoft-50/60 border border-skysoft-100">
+                            <span class="text-xs text-slate-400 block">วัน/เดือน/ปีเกิด</span>
+                            <span class="font-semibold text-slate-800">18 มีนาคม พ.ศ. 2550 (อายุ 18 ปี)</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-100">
+                            <span class="text-xs text-slate-400 block">สัญชาติ / เชื้อชาติ / ศาสนา</span>
+                            <span class="font-semibold text-slate-800">ไทย / ไทย / พุทธ</span>
+                        </div>
+                        <div class="sm:col-span-2 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <span class="text-xs text-emerald-600 font-medium block">สาขาวิชาที่ศึกษาปัจจุบัน</span>
+                            <span class="font-bold text-slate-800">สาขาวิชาปฏิบัติการฉุกเฉินการแพทย์ (Emergency Medical Operations)</span>
+                            <span class="text-xs text-slate-500 block mt-0.5">พื้นฐานแผนการเรียนมัธยมปลาย: วิทยาศาสตร์ - คณิตศาสตร์</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การ์ดความสามารถพิเศษ -->
+                <div class="lg:col-span-5 nature-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 border-b border-blossom-100 pb-4 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-blossom-100 text-blossom-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h3 class="font-cute text-xl sm:text-2xl font-bold text-slate-800">ความสามารถ & จุดเด่น</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- ทักษะ 1 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-blossom-50 to-white border border-blossom-100">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+                                    🎤
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">การร้องเพลง (Singing)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">กล้าแสดงออก ถ่ายทอดอารมณ์และความสุขผ่านเสียงเพลง สร้างบรรยากาศที่สดใสให้คนรอบข้าง</p>
+                                </div>
+                            </div>
+
+                            <!-- ทักษะ 2 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-leaf-50 to-white border border-leaf-100">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+                                    🏐
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">การเล่นกีฬา (Sports)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">สุขภาพร่างกายแข็งแรง คล่องแคล่ว ทำงานเป็นทีมได้ดี (วอลเลย์บอล ฟุตซอล และฟุตบอล)</p>
+                                </div>
+                            </div>
+
+                            <!-- ทักษะ 3 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-white border border-amber-100">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+                                    🌟
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">ความเป็นผู้นำ (Leadership)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">กล้าตัดสินใจ มีความรับผิดชอบสูง เป็นตัวแทนนักเรียนและทีมงานสตาฟฟ์ในกิจกรรมสำคัญ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนประวัติการศึกษา (Education Timeline) -->
+    <section id="education" class="py-14 sm:py-20 bg-leaf-50/50 border-y-2 border-leaf-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-leaf-600 bg-white border border-leaf-200 px-3.5 py-1 rounded-full">Education Journey</span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-slate-800 mt-2">เส้นทางการศึกษา 🎓🌱</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">ก้าวเล็กๆ ที่เติบโตอย่างมั่นคงสู่สายวิชาชีพปฏิบัติการฉุกเฉินการแพทย์</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- ขั้นที่ 1: อนุบาล - ประถม -->
+                <div class="nature-card rounded-[2rem] p-6 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">วัยเริ่มต้น 🌻</span>
+                            <span class="text-2xl">🏫</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ระดับอนุบาล 1-3 & ประถมศึกษา 1-6</h3>
+                        <p class="text-leaf-700 font-semibold text-sm mt-1">โรงเรียนบ้านแก่นเท่า</p>
+                        <p class="text-xs text-slate-400 mt-0.5">สพป.ขอนแก่น เขต 1</p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-leaf-100 text-xs text-slate-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-seedling text-leaf-500"></i> ปูพื้นฐานการเรียนรู้และระเบียบวินัย
+                    </div>
+                </div>
+
+                <!-- ขั้นที่ 2: มัธยมศึกษา -->
+                <div class="nature-card rounded-[2rem] p-6 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-skysoft-100 text-sky-700 text-xs font-bold">มัธยมศึกษา 🌿</span>
+                            <span class="text-2xl">🔬</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ระดับมัธยมศึกษาปีที่ 1 - 6</h3>
+                        <p class="text-leaf-700 font-semibold text-sm mt-1">โรงเรียนฝางวิทยายน</p>
+                        <p class="text-xs text-blossom-500 font-medium mt-1">แผนการเรียน: วิทยาศาสตร์ - คณิตศาสตร์</p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-leaf-100 text-xs text-slate-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-flask text-sky-500"></i> โดดเด่นด้านวิทยาศาสตร์ กีฬา และจิตอาสา
+                    </div>
+                </div>
+
+                <!-- ขั้นที่ 3: อุดมศึกษา (ปัจจุบัน) -->
+                <div class="nature-card rounded-[2rem] p-6 relative flex flex-col justify-between border-leaf-400 bg-gradient-to-b from-white to-leaf-50/70">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-leaf-500 text-white text-xs font-bold shadow-sm">ปัจจุบัน ✨</span>
+                            <span class="text-2xl">🚑</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ระดับอุดมศึกษา</h3>
+                        <p class="text-leaf-700 font-bold text-sm mt-1">สาขาปฏิบัติการฉุกเฉินการแพทย์</p>
+                        <p class="text-xs text-slate-500 mt-1">สถาบันพระบรมราชชนก / ขอนแก่น</p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-leaf-200 text-xs text-leaf-700 font-medium flex items-center gap-1.5">
+                        <i class="fa-solid fa-heart-pulse text-blossom-500"></i> มุ่งมั่นสู่การเป็นนักปฏิบัติการฉุกเฉินมืออาชีพ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนกิจกรรมเด่น (Activities Showcase พร้อมตัวกรองหมวดหมู่) -->
+    <section id="activities" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-blossom-500 bg-blossom-50 px-3.5 py-1 rounded-full">Activities & Experiences</span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-slate-800 mt-2">ประสบการณ์และกิจกรรม 🌼</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">ทุกกิจกรรมคือบทเรียนที่หล่อหลอมความกล้าแกร่ง การทำงานร่วมกับผู้อื่น และหัวใจจิตอาสา</p>
+            </div>
+
+            <!-- ปุ่มกรองหมวดหมู่กิจกรรม -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="activity-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-leaf-500 text-white shadow-md transition">
+                    ทั้งหมด (9) 🌿
+                </button>
+                <button data-filter="academic" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-leaf-200 hover:bg-leaf-50 transition">
+                    วิชาการ & วิทยาศาสตร์ 🔬
+                </button>
+                <button data-filter="volunteer" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-leaf-200 hover:bg-leaf-50 transition">
+                    อาสา & ผู้นำ 🚦
+                </button>
+                <button data-filter="sports" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-leaf-200 hover:bg-leaf-50 transition">
+                    กีฬา & นันทนาการ 🏆
+                </button>
+            </div>
+
+            <!-- ตารางการ์ดกิจกรรม -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="activities-grid">
+                <!-- กิจกรรม 1 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="volunteer">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-semibold">ความปลอดภัย & อาสา</span>
+                            <span class="text-2xl">🚦</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ฝึกอบรมแนวร่วมอาสาจราจร Gen Z</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            เป็นตัวแทนเข้าร่วมฝึกอบรมโครงการสร้างความปลอดภัยทางถนนด้วยพลังเยาวชนคน Gen Z ณ สถานีตำรวจภูธรเมืองขอนแก่น
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-leaf-600">
+                        📍 สภ.เมืองขอนแก่น
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 2 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="academic">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-skysoft-100 text-sky-600 text-xs font-semibold">วิทยาศาสตร์</span>
+                            <span class="text-2xl">🧪</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">การแสดงทางวิทยาศาสตร์ (Science Show)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            ร่วมทีมทำการแสดงทางวิทยาศาสตร์ในกิจกรรมวันวิทยาศาสตร์ของโรงเรียน คว้ารางวัล <span class="font-semibold text-blossom-500">รองชนะเลิศอันดับ 1</span>
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-leaf-600">
+                        🏅 รางวัลรองชนะเลิศอันดับ 1
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 3 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="sports">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">กีฬา</span>
+                            <span class="text-2xl">🏐</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">แข่งขันกีฬาวอลเลย์บอลหญิง ม.ปลาย</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            เข้าร่วมการแข่งขันกีฬาวอลเลย์บอลหญิงระดับชั้นมัธยมศึกษาตอนปลาย ในกีฬาภายใน "ดอกฝางเกมส์"
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-amber-600">
+                        🥇 รางวัลชนะเลิศอันดับ 1
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 4 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="sports">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-blossom-100 text-blossom-500 text-xs font-semibold">นันทนาการ</span>
+                            <span class="text-2xl">📣</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">เชียร์หลีดเดอร์คณะสี "ดอกฝางเกมส์"</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            ปฏิบัติหน้าที่เชียร์หลีดเดอร์ประจำคณะสี ฝึกซ้อมอย่างทุ่มเทและสามัคคี จนสามารถคว้ารางวัลชนะเลิศมาครอง
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-blossom-500">
+                        🏆 รางวัลชนะเลิศการประกวดกองเชียร์
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 5 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="volunteer">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-leaf-100 text-leaf-700 text-xs font-semibold">ผู้นำนักเรียน</span>
+                            <span class="text-2xl">🎙️</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ตัวแทนสัมภาษณ์การประเมิน สมศ.</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            ได้รับคัดเลือกเป็นตัวแทนนักเรียนเข้าร่วมให้สัมภาษณ์การประเมินคุณภาพการศึกษาภายนอก (สมศ.)
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-leaf-600">
+                        ✨ ตัวแทนนักเรียนโรงเรียนฝางวิทยายน
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 6 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="academic">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 text-xs font-semibold">ภาษาอังกฤษ</span>
+                            <span class="text-2xl">💬</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ค่ายพัฒนาศักยภาพภาษาอังกฤษ</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            เข้าร่วมกิจกรรมค่าย "Bring out your English" ฝึกทักษะการสื่อสารภาษาอังกฤษเพื่อการเรียนรู้และก้าวทันโลก
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-indigo-600">
+                        🌍 English Camp 2024
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 7 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="volunteer">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-leaf-100 text-leaf-700 text-xs font-semibold">จิตอาสา</span>
+                            <span class="text-2xl">📋</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">ปฏิบัติหน้าที่ Staff กีฬาภายใน</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            ร่วมเป็นทีมงานสตาฟฟ์คอยอำนวยความสะดวกและดูแลความเรียบร้อยในการแข่งขันกีฬาภายใน "ดอกฝางเกมส์"
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-leaf-600">
+                        🤝 การทำงานเป็นทีมและบริการ
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 8 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="academic">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-skysoft-100 text-sky-600 text-xs font-semibold">ฟิสิกส์</span>
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">แข่งขันประดิษฐ์จรวดขวดน้ำ</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            ประยุกต์ใช้ความรู้ทางวิทยาศาสตร์และแรงดันอากาศในการแข่งขันทำจรวดขวดน้ำ รายวิชาฟิสิกส์
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-sky-600">
+                        🔭 ทักษะการคิดวิเคราะห์และลงมือทำ
+                    </div>
+                </div>
+
+                <!-- กิจกรรม 9 -->
+                <div class="activity-item nature-card rounded-[2rem] p-6 flex flex-col justify-between" data-category="volunteer">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">Open House</span>
+                            <span class="text-2xl">🌽</span>
+                        </div>
+                        <h3 class="font-cute text-lg font-bold text-slate-800">เปิดบูทกิจกรรม Open House</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            ร่วมกิจกรรมเปิดบ้านวิชาการ เปิดบูทจำหน่ายอาหาร (ข้าวโพดคลุก) ฝึกทักษะการบริหารจัดการและการบริการ
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 text-xs font-medium text-amber-600">
+                        🎪 กิจกรรมเปิดบ้านโรงเรียนฝางวิทยายน
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเกียรติบัตร (Certificates Gallery) -->
+    <section id="certificates" class="py-14 sm:py-20 bg-gradient-to-b from-leaf-50/60 via-blossom-50/30 to-cream border-t-2 border-leaf-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-100 px-3.5 py-1 rounded-full">Honors & Certificates</span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-slate-800 mt-2">เกียรติบัตรแห่งความภาคภูมิใจ 🏆✨</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">คลิกที่การ์ดเกียรติบัตรแต่ละใบเพื่อดูรายละเอียดฉบับเต็มค่ะ</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="certificates-grid">
+                <!-- เกียรติบัตรจะถูกสร้างด้วย JavaScript เพื่อความสะอาดและคลิกดูรายละเอียดใน Modal ได้ -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนช่องทางการติดต่อ (Contact Section) -->
+    <section id="contact" class="py-14 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="nature-card rounded-[2.5rem] p-7 sm:p-12 bg-gradient-to-br from-white via-leaf-50/70 to-blossom-50/60">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-leaf-600 bg-white px-3.5 py-1 rounded-full border border-leaf-200">Get In Touch</span>
+                    <h2 class="font-cute text-3xl sm:text-4xl font-bold text-slate-800 mt-2">ช่องทางการติดต่อเบลล์ 💌</h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-2">ยินดีที่ได้รู้จักทุกคนนะคะ สามารถทักทายหรือติดต่อสอบถามข้อมูลเพิ่มเติมได้ตามช่องทางด้านล่างเลยค่ะ 🌱</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- โทรศัพท์ -->
+                    <div class="flex items-center justify-between p-4 sm:p-5 rounded-3xl bg-white border-2 border-leaf-100 hover:border-leaf-300 transition shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-leaf-100 text-leaf-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">เบอร์โทรศัพท์</p>
+                                <a href="tel:0825089158" class="font-bold text-slate-800 hover:text-leaf-600 text-base sm:text-lg">082-508-9158</a>
+                            </div>
+                        </div>
+                        <button onclick="copyText('082-508-9158', 'เบอร์โทรศัพท์')" aria-label="คัดลอกเบอร์โทรศัพท์" class="p-3 rounded-2xl bg-leaf-50 text-leaf-600 hover:bg-leaf-100 transition" title="คัดลอก">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <!-- อีเมล -->
+                    <div class="flex items-center justify-between p-4 sm:p-5 rounded-3xl bg-white border-2 border-blossom-100 hover:border-blossom-300 transition shadow-sm">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl bg-blossom-100 text-blossom-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="truncate">
+                                <p class="text-xs text-slate-400 font-medium">อีเมล (Email)</p>
+                                <a href="mailto:palita18bell50@gmail.com" class="font-bold text-slate-800 hover:text-blossom-500 text-sm sm:text-base truncate block">palita18bell50@gmail.com</a>
+                            </div>
+                        </div>
+                        <button onclick="copyText('palita18bell50@gmail.com', 'อีเมล')" aria-label="คัดลอกอีเมล" class="p-3 rounded-2xl bg-blossom-50 text-blossom-500 hover:bg-blossom-100 transition shrink-0 ml-2" title="คัดลอก">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="flex items-center justify-between p-4 sm:p-5 rounded-3xl bg-white border-2 border-amber-100 hover:border-amber-300 transition shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-100 to-rose-100 text-rose-500 flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Instagram</p>
+                                <p class="font-bold text-slate-800 text-base">paaxiiiiiiii.taa</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('paaxiiiiiiii.taa', 'ไอดี Instagram')" aria-label="คัดลอก Instagram" class="p-3 rounded-2xl bg-amber-50 text-amber-600 hover:bg-amber-100 transition" title="คัดลอก">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <!-- Facebook -->
+                    <div class="flex items-center justify-between p-4 sm:p-5 rounded-3xl bg-white border-2 border-skysoft-100 hover:border-skysoft-200 transition shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-skysoft-100 text-sky-600 flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-brands fa-facebook"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Facebook</p>
+                                <p class="font-bold text-slate-800 text-base">Palita budda</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('Palita budda', 'ชื่อ Facebook')" aria-label="คัดลอก Facebook" class="p-3 rounded-2xl bg-skysoft-50 text-sky-600 hover:bg-skysoft-100 transition" title="คัดลอก">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ (Footer) -->
+    <footer class="py-8 text-center text-sm text-slate-500 border-t border-leaf-100 bg-white/70">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-cute font-bold text-leaf-700 text-base">ขอบคุณที่เข้ามาเยี่ยมชมแฟ้มสะสมผลงานของเบลล์นะคะ 🌸🚑</p>
+            <p class="text-xs text-slate-400">© 2026 ปาลิตา บุดดา (Palita Budda) • นักศึกษาสาขาปฏิบัติการฉุกเฉินการแพทย์</p>
+        </div>
+    </footer>
+
+    <!-- หน้าต่างป๊อปอัปแสดงข้อมูลครอบครัว (Family Modal) -->
+    <div id="family-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 border-4 border-leaf-100 shadow-2xl relative animate-fadeIn">
+            <button onclick="toggleFamilyModal(false)" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-500 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-leaf-100 text-leaf-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                    🏡
+                </div>
+                <h3 class="font-cute text-2xl font-bold text-slate-800">ข้อมูลครอบครัว</h3>
+                <p class="text-xs text-slate-400 mt-1">ผู้สนับสนุนและกำลังใจสำคัญของเบลล์</p>
+            </div>
+            <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-skysoft-50 border border-skysoft-100">
+                    <span class="text-xs font-bold text-sky-600 block mb-1">👨 บิดา</span>
+                    <p class="font-bold text-slate-800">นายภานุวัช บุดดา</p>
+                    <p class="text-xs text-slate-500 mt-1">อาชีพ: รับจ้าง • โทร: <a href="tel:0801913794" class="text-sky-600 font-semibold underline">080-191-3794</a></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-blossom-50 border border-blossom-100">
+                    <span class="text-xs font-bold text-blossom-500 block mb-1">👩 มารดา</span>
+                    <p class="font-bold text-slate-800">นางฐิตาภา บุดดา</p>
+                    <p class="text-xs text-slate-500 mt-1">อาชีพ: รับจ้าง • โทร: <a href="tel:0826890110" class="text-blossom-500 font-semibold underline">082-689-0110</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างป๊อปอัปแสดงรายละเอียดเกียรติบัตร (Certificate Modal) -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 sm:p-8 border-4 border-amber-100 shadow-2xl relative">
+            <button onclick="closeCertModal()" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-500 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="cert-modal-content" class="text-center space-y-4">
+                <!-- เนื้อหาเกียรติบัตรจะถูกเติมผ่าน JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือนเมื่อคัดลอกข้อความสำเร็จ (Toast Notification - แทน alert) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-leaf-700 text-white text-sm font-medium shadow-xl">
+        <i class="fa-solid fa-circle-check text-emerald-300"></i>
+        <span id="toast-message">คัดลอกเรียบร้อยแล้ว!</span>
+    </div>
+
+    <!-- สคริปต์ควบคุมการทำงานทั้งหมด -->
+    <script>
+        // ข้อมูลเกียรติบัตรทั้งหมดจากไฟล์ประวัติ
+        const certificatesData = [
+            {
+                id: 1,
+                title: "รางวัลรองชนะเลิศอันดับ 1 การแสดงวิทยาศาสตร์ (Science Show)",
+                level: "ระดับชั้นมัธยมศึกษาตอนปลาย",
+                issuer: "โรงเรียนฝางวิทยายน และเทศบาลตำบลบ้านฝาง",
+                date: "16 สิงหาคม พ.ศ. 2567",
+                docNo: "เลขที่ 885/2567",
+                badge: "🥈 รองชนะเลิศอันดับ 1",
+                icon: "🧪",
+                color: "bg-skysoft-50 border-skysoft-200 text-sky-700"
+            },
+            {
+                id: 2,
+                title: "รางวัลชนะเลิศ การแข่งขันภาพถ่ายวันวิทยาศาสตร์แห่งชาติ",
+                level: "ระดับชั้นมัธยมศึกษาตอนต้นและตอนปลาย",
+                issuer: "โรงเรียนฝางวิทยายน และเทศบาลตำบลบ้านฝาง",
+                date: "16 สิงหาคม พ.ศ. 2567",
+                docNo: "เลขที่ 978/2567",
+                badge: "🥇 รางวัลชนะเลิศ",
+                icon: "📸",
+                color: "bg-amber-50 border-amber-200 text-amber-700"
+            },
+            {
+                id: 3,
+                title: "รางวัลชนะเลิศ กีฬาวอลเลย์บอลหญิง ม.ปลาย",
+                level: "การแข่งขันกีฬาภายใน 'ดอกฝางเกมส์'",
+                issuer: "โรงเรียนฝางวิทยายน",
+                date: "15 พฤศจิกายน พ.ศ. 2567",
+                docNo: "เลขที่ 1423/2567",
+                badge: "🏆 รางวัลชนะเลิศ",
+                icon: "🏐",
+                color: "bg-leaf-50 border-leaf-200 text-leaf-700"
+            },
+            {
+                id: 4,
+                title: "ผ่านการฝึกอบรมแนวร่วมเยาวชนอาสาจราจร Gen Z",
+                level: "โครงการสร้างความปลอดภัยทางถนนด้วยพลังเยาวชน",
+                issuer: "สสส. และ สอจร. ภาคอีสานตอนบน",
+                date: "10 ธันวาคม พ.ศ. 2567",
+                docNo: "เกียรติบัตรอาสาจราจร",
+                badge: "🚦 เยาวชนอาสา",
+                icon: "🦺",
+                color: "bg-rose-50 border-rose-200 text-rose-700"
+            },
+            {
+                id: 5,
+                title: "รางวัลรองชนะเลิศอันดับ 1 ฟุตซอลหญิงรวม",
+                level: "การแข่งขันกีฬาภายใน 'ดอกฝางเกมส์'",
+                issuer: "โรงเรียนฝางวิทยายน",
+                date: "15 พฤศจิกายน พ.ศ. 2567",
+                docNo: "เลขที่ 1633/2567",
+                badge: "🥈 รองชนะเลิศอันดับ 1",
+                icon: "⚽",
+                color: "bg-emerald-50 border-emerald-200 text-emerald-700"
+            },
+            {
+                id: 6,
+                title: "รางวัลรองชนะเลิศอันดับ 2 ฟุตบอลหญิงรวม",
+                level: "การแข่งขันกีฬาภายใน 'ดอกฝางเกมส์'",
+                issuer: "โรงเรียนฝางวิทยายน",
+                date: "15 พฤศจิกายน พ.ศ. 2567",
+                docNo: "เลขที่ 1563/2567",
+                badge: "🥉 รองชนะเลิศอันดับ 2",
+                icon: "🥅",
+                color: "bg-teal-50 border-teal-200 text-teal-700"
+            },
+            {
+                id: 7,
+                title: "ค่ายภาษาอังกฤษ 'Bring Out Your English 2024'",
+                level: "Upper-secondary Education",
+                issuer: "Banfang Municipality & Fangwittayayon School",
+                date: "17 สิงหาคม พ.ศ. 2567",
+                docNo: "No. 824/2024",
+                badge: "🌍 เข้าร่วมอบรม",
+                icon: "🔤",
+                color: "bg-indigo-50 border-indigo-200 text-indigo-700"
+            },
+            {
+                id: 8,
+                title: "เข้าร่วมแสดงนิทรรศการสัปดาห์วันวิทยาศาสตร์แห่งชาติ",
+                level: "กิจกรรมสัปดาห์วันวิทยาศาสตร์ ประจำปี 2567",
+                issuer: "โรงเรียนฝางวิทยายน และเทศบาลตำบลบ้านฝาง",
+                date: "16 สิงหาคม พ.ศ. 2567",
+                docNo: "เลขที่ 1005/2567",
+                badge: "🔬 ร่วมจัดนิทรรศการ",
+                icon: "🧬",
+                color: "bg-blossom-50 border-blossom-200 text-blossom-500"
+            }
+        ];
+
+        // 1. สร้างการ์ดเกียรติบัตรลงในหน้าเว็บ
+        function renderCertificates() {
+            const grid = document.getElementById('certificates-grid');
+            if (!grid) return;
+
+            grid.innerHTML = certificatesData.map(cert => `
+                <div onclick="openCertModal(${cert.id})" class="cursor-pointer nature-card rounded-[1.8rem] p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${cert.color}">
+                                ${cert.badge}
+                            </span>
+                            <span class="text-2xl group-hover:scale-110 transition-transform">${cert.icon}</span>
+                        </div>
+                        <h3 class="font-cute text-base font-bold text-slate-800 group-hover:text-leaf-700 transition line-clamp-2">
+                            ${cert.title}
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-1">${cert.level}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-leaf-100 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>📅 ${cert.date}</span>
+                        <span class="text-leaf-600 font-semibold group-hover:translate-x-1 transition-transform">ดูรายละเอียด →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 2. เปิด Modal รายละเอียดเกียรติบัตร
+        function openCertModal(id) {
+            const cert = certificatesData.find(item => item.id === id);
+            if (!cert) return;
+
+            const modal = document.getElementById('cert-modal');
+            const content = document.getElementById('cert-modal-content');
+
+            content.innerHTML = `
+                <div class="w-16 h-16 rounded-3xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-3xl mx-auto shadow-sm">
+                    ${cert.icon}
+                </div>
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold border ${cert.color}">
+                    ${cert.badge}
+                </span>
+                <h3 class="font-cute text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+                    ${cert.title}
+                </h3>
+                <div class="p-4 rounded-2xl bg-cream border border-leaf-100 text-left space-y-2 text-sm">
+                    <p><span class="text-slate-400">ผู้ได้รับ:</span> <strong class="text-slate-800">นางสาวปาลิตา บุดดา</strong></p>
+                    <p><span class="text-slate-400">ระดับ/รายการ:</span> <span class="text-slate-700">${cert.level}</span></p>
+                    <p><span class="text-slate-400">หน่วยงานที่มอบ:</span> <span class="text-slate-700">${cert.issuer}</span></p>
+                    <p><span class="text-slate-400">วันที่ให้ไว้:</span> <span class="text-slate-700">${cert.date}</span></p>
+                    <p><span class="text-slate-400">เลขที่อ้างอิง:</span> <span class="text-leaf-700 font-medium">${cert.docNo}</span></p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('cert-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 3. เปิด/ปิด Modal ข้อมูลครอบครัว
+        function toggleFamilyModal(show) {
+            const modal = document.getElementById('family-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // 4. ระบบกรองหมวดหมู่กิจกรรม
+        function setupActivityFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.activity-item');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // อัปเดตสไตล์ปุ่มที่เลือก
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-leaf-500', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-slate-600', 'border', 'border-leaf-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-leaf-200');
+                    btn.classList.add('bg-leaf-500', 'text-white', 'shadow-md');
+
+                    const filter = btn.getAttribute('data-filter');
+                    items.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // 5. ระบบคัดลอกข้อความลงคลิปบอร์ดพร้อมแจ้งเตือน Toast (ไม่ใช้ alert)
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`คัดลอก${label} (${text}) แล้วค่ะ 🌸`);
+            } catch (err) {
+                showToast(`ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอก: ${text}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // 6. เมนูมือถือและปิด Modal เมื่อคลิกพื้นหลัง
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCertificates();
+            setupActivityFilters();
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ปิด Modal เมื่อคลิกพื้นที่ด้านนอกกล่อง
+            document.getElementById('family-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'family-modal') toggleFamilyModal(false);
+            });
+            document.getElementById('cert-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'cert-modal') closeCertModal();
+            });
+        });
+    </script>
+</body>
+</html>
